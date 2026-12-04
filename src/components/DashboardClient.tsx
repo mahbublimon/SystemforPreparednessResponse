@@ -87,6 +87,14 @@ const EMERGENCY_HOTLINES = [
 ];
 
 export function DashboardClient({ stats, regions }: DashboardProps) {
+  const uniqueRegions = React.useMemo(() => {
+    const seen = new Set<string>();
+    return regions.filter((r) => {
+      if (seen.has(r.name)) return false;
+      seen.add(r.name);
+      return true;
+    });
+  }, [regions]);
   const [selectedRegion, setSelectedRegion] = useState("REGION000045");
   const [weather, setWeather] = useState<WeatherPayload | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(true);
@@ -237,7 +245,7 @@ export function DashboardClient({ stats, regions }: DashboardProps) {
                 className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-medium"
                 aria-label="Select monitored region"
               >
-                {regions.map((r) => (
+                {uniqueRegions.map((r) => (
                   <option key={r.regionId} value={r.regionId}>
                     {r.name}
                   </option>
