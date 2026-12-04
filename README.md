@@ -1,59 +1,53 @@
-# Disaster Preparedness and Response System
+# Integrated Disaster Preparedness & Response System
 
-![System Overview](after_login.png)
+Rebuilt with a modern full-stack **Next.js (App Router, TypeScript, Tailwind CSS)** + **Prisma ORM (SQLite)** architecture, integrating live meteorological/seismic feeds, historical EM-DAT analytics, interactive Leaflet GIS maps, early warning risk predictions, resource logistics, and role-based user administration.
 
-## Overview
+> The original PHP/XAMPP implementation is preserved on the `legacy-php` branch.
 
-The Disaster Preparedness and Response System is a comprehensive platform designed to enhance preparedness and coordination efforts for natural disasters. It integrates real-time data on weather patterns, geographical vulnerabilities, emergency resources, and population demographics to facilitate effective decision-making and collaboration among stakeholders.
+## Tech Stack
 
-## Features
+- **Framework**: Next.js 16 (App Router, TypeScript, React 19)
+- **Styling & Icons**: Tailwind CSS v4 (Dark/Light themes), Lucide React
+- **Database & ORM**: SQLite + Prisma ORM (`prisma/schema.prisma`)
+- **Authentication**: `bcryptjs` password hashing + HTTP-only JWT sessions (`jose`) with `ADMIN` / `USER` RBAC
+- **Charts & GIS**: Recharts + Leaflet (`usa_map.geo.json`, `countries.geo.json`)
+- **Live Data Feeds**: Open-Meteo API (live weather & 5-day forecasts) and USGS Earthquake GeoJSON Feed (M4.5+ events)
 
-- Real-time data integration from weather monitoring systems, GIS databases, and emergency resource repositories.
-- Predictive analytics for forecasting potential natural disasters and assessing their impact on different regions.
-- GIS mapping tools for visualizing data and identifying vulnerable areas and critical infrastructure.
-- Communication and collaboration tools for sharing information and coordinating response efforts.
-- Resource management system for tracking and allocating emergency resources based on real-time needs.
-- Community engagement and education initiatives for raising awareness and disseminating information to the public.
-- Training exercises and simulations to test response plans and identify areas for improvement.
-- Cross-agency coordination protocols to ensure seamless cooperation among different organizations involved in disaster management.
+## Getting Started
 
-## Installation
-
-1. Clone the repository:
-
+1. **Install dependencies**:
    ```bash
-   git clone https://github.com/mahbublimon/SystemforPreparednessResponse.git
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   cd SystemforPreparednessResponse
    npm install
    ```
 
-3. Configure environment variables:
-
+2. **Configure environment variables**:
    ```bash
    cp .env.example .env
    ```
 
-   Update the `.env` file with your configuration settings.
-
-4. Start the application:
-
+3. **Initialize & seed the SQLite database**:
    ```bash
-   npm start
+   npx prisma generate
+   npx prisma db push
+   npx prisma db seed
    ```
 
-5. Access the application at `http://localhost:3000`.
+4. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-## Contributing
+## Core Modules
 
-Contributions are welcome! Please open an issue or submit a pull request to propose changes or new features.
+- **Command Dashboard (`/`)**: Live Open-Meteo regional weather telemetry, emergency hotline quick-copy panel (`999`, `10941`, `333`, `16163`), USGS seismic feed, and active regional warnings.
+- **Disaster Analytics (`/analytics`)**: Interactive Recharts trends across 15,407 historical disaster events joined with 1,515 population density records.
+- **GIS Hazard Map (`/map`)**: Interactive Leaflet choropleth layers for US state predictions and global country projections.
+- **Early Warning & Prediction Engine (`/warnings`)**: Evaluates hazard risk scores from live weather + regional vulnerability + historical exposure, surfaced alongside Decision Support System protocols.
+- **Emergency Resources (`/resources`)**: Inventory tracking (`Available`, `Limited`, `Unavailable`) with Admin CRUD.
+- **Community Forum & Channels (`/community`, `/channels`)**: Situation reporting forum and regional alert channels.
+- **Admin Console (`/admin/users`)**: Role-protected user administration.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
-
----
+MIT License — see [LICENSE](LICENSE).

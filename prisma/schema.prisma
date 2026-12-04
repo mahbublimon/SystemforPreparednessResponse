@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  userType     String      @default("USER") // "ADMIN" | "USER"
+  username     String      @unique
+  firstName    String
+  lastName     String
+  email        String
+  gender       String
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  posts        ForumPost[]
+}
+
+model AllDisaster {
+  id        Int     @id
+  year      Int?
+  continent String?
+  country   String?
+  iso       String?
+  groups    String?
+  subgroup  String?
+  type      String?
+  subtype   String?
+  deaths    Int?
+  entry     String?
+
+  @@index([year])
+  @@index([continent])
+  @@index([country])
+  @@index([iso])
+  @@index([type])
+}
+
+model PopulationStat {
+  id         String  @id
+  country    String?
+  year       Int?
+  population Int?
+  density    Float?
+  iso        String?
+  continent  String?
+
+  @@index([iso])
+  @@index([year])
+  @@index([country])
+}
+
+model Region {
+  regionId               String                  @id
+  name                   String
+  population             Int?
+  vulnerability          String?
+  infrastructure         String?
+  historicalDisasterData String?
+  latitude               Float?
+  longitude              Float?
+  channels               CommunicationChannel[]
+  decisionActions        DecisionSupportAction[]
+  earlyWarnings          EarlyWarning[]
+  weatherReadings        WeatherReading[]
+}
+
+model DisasterCatalog {
+  disasterId      String         @id
+  type            String
+  severity        String
+  location        String?
+  predictedImpact String?
+  earlyWarnings   EarlyWarning[]
+}
+
+model WeatherReading {
+  weatherId     String         @id
+  regionId      String?
+  region        Region?        @relation(fields: [regionId], references: [regionId], onDelete: SetNull)
+  temperature   Float?
+  humidity      Float?
+  windSpeed     Float?
+  precipitation Float?
+  forecastData  String?
+  recordedAt    DateTime       @default(now())
+  earlyWarnings EarlyWarning[]
+}
+
+model EarlyWarning {
+  id            Int              @id @default(autoincrement())
+  weatherDataId String?
+  weather       WeatherReading?  @relation(fields: [weatherDataId], references: [weatherId], onDelete: SetNull)
+  regionId      String?
+  region        Region?          @relation(fields: [regionId], references: [regionId], onDelete: SetNull)
+  disasterId    String?
+  disaster      DisasterCatalog? @relation(fields: [disasterId], references: [disasterId], onDelete: SetNull)
+  severity      String           @default("Medium")
+  title         String?
+  message       String?
+  timestamp     DateTime         @default(now())
+}
+
+model DecisionSupportAction {
+  decisionSupportId String   @id
+  regionId          String?
+  region            Region?  @relation(fields: [regionId], references: [regionId], onDelete: SetNull)
+  time              DateTime @default(now())
+  recommendedAction String
+}
+
+model Resource {
+  resourceId String   @id
+  type       String
+  quality    String?
+  location   String
+  status     String   @default("Available")
+  source     String?
+  updatedAt  DateTime @updatedAt
+}
+
+model CommunicationChannel {
+  channelId   String  @id
+  regionId    String?
+  region      Region? @relation(fields: [regionId], references: [regionId], onDelete: SetNull)
+  name        String
+  description String?
+}
+
+model ForumPost {
+  postId      Int      @id @default(autoincrement())
+  username    String
+  author      User     @relation(fields: [username], references: [username], onUpdate: Cascade, onDelete: Cascade)
+  postTitle   String
+  postContent String
+  postDate    DateTime @default(now())
+}
