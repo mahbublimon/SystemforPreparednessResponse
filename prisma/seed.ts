@@ -325,7 +325,7 @@ async function main() {
         regionId: "REGION000045",
         disasterId: "EXT_LOW",
         severity: "High",
-        title: "Elevated Heatwave Advisory — Dhaka Metropolitan Area",
+        title: "Elevated Heatwave Advisory - Dhaka Metropolitan Area",
         message: "High temperature (>30°C) combined with high urban density and vulnerable zones observed. Activate cooling shelters and hydration points.",
       },
       {
@@ -333,7 +333,7 @@ async function main() {
         regionId: "REGION000002",
         disasterId: "FLO_MEDIUM",
         severity: "Medium",
-        title: "Monsoon Rainfall & Drainage Watch — Greater Jakarta",
+        title: "Monsoon Rainfall & Drainage Watch - Greater Jakarta",
         message: "Persistent rainfall expected across low-lying coastal basins. Monitor flood-prone corridors.",
       },
       {
@@ -341,7 +341,7 @@ async function main() {
         regionId: "REGION000001",
         disasterId: "EAR_HIGH",
         severity: "High",
-        title: "Seismic Preparedness Readiness — San Francisco Bay Area",
+        title: "Seismic Preparedness Readiness - San Francisco Bay Area",
         message: "Routine high-vulnerability seismic readiness check active across Bay Area emergency channels.",
       },
     ],

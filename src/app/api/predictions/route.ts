@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
           regionId: region.regionId,
           disasterId: prediction.disasterId,
           severity: prediction.severity,
-          title: `${prediction.predictedType} Watch — ${region.name}`,
+          title: `${prediction.predictedType} Watch - ${region.name}`,
           message: prediction.summary,
         },
         include: { region: true, disaster: true },
